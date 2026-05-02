@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTZ GRAPHICS  – Upgrade Your Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg:       #0a0a0f;
+            --bg2:      #111118;
+            --bg3:      #1a1a24;
+            --border:   #2a2a3a;
+            --accent:   #7c3aed;
+            --accent2:  #a855f7;
+            --gold:     #f59e0b;
+            --green:    #10b981;
+            --red:      #ef4444;
+            --text:     #e2e8f0;
+            --muted:    #64748b;
+            --glow:     rgba(124,58,237,0.35);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(ellipse at 10% 0%, rgba(124,58,237,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 100%, rgba(168,85,247,0.08) 0%, transparent 50%);
+        }
+
+        /*  SCROLLBAR  */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg2); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        /*  HEADER  */
+        header {
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: .9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            width: 90%; max-width: 1200px; margin: auto;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent2);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .logo span { color: var(--gold); }
+
+        nav ul { list-style: none; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: .85rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all .2s;
+            position: relative;
+            letter-spacing: .5px;
+        }
+        nav a:hover { color: var(--text); background: var(--bg3); }
+        nav a.active-link { color: var(--accent2); background: rgba(124,58,237,.15); }
+
+        .nav-icon .badge {
+            position: absolute; top: -4px; right: -4px;
+            background: var(--red); color: #fff;
+            border-radius: 50%; padding: 1px 5px;
+            font-size: .65rem; font-family: 'Space Mono', monospace;
+        }
+
+        /*  MAIN / PAGES  */
+        main { flex-grow: 1; }
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 30px 0; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeUp .35s ease; }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+        h2 {
+            font-size: 1.6rem; font-weight: 800;
+            margin-bottom: 22px;
+            background: linear-gradient(90deg, var(--text), var(--muted));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /*  CONTROLS  */
+        .controls {
+            display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap;
+        }
+        .search-bar, .sort-dropdown {
+            padding: 10px 14px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .88rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .search-bar { flex: 1; min-width: 160px; }
+        .search-bar:focus, .sort-dropdown:focus { border-color: var(--accent); }
+        .sort-dropdown option { background: var(--bg2); }
+
+        /*  PRODUCT GRID  */
+        #product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px var(--glow);
+            border-color: var(--accent);
+        }
+        .product-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .product-info { padding: 14px; }
+        .product-info h3 { font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+        .product-info .price {
+            font-family: 'Space Mono', monospace;
+            color: var(--gold);
+            font-size: .9rem;
+        }
+
+        /*  MODALS  */
+        .modal {
+            display: none; position: fixed; z-index: 1001;
+            inset: 0; background: rgba(0,0,0,.75);
+            backdrop-filter: blur(6px);
+            justify-content: center; align-items: center;
+        }
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            width: 90%; max-width: 500px;
+            position: relative;
+            animation: scaleIn .25s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes scaleIn { from { opacity:0; transform:scale(.94); } to { opacity:1; transform:scale(1); } }
+
+        .modal-close {
+            position: absolute; top: 14px; right: 16px;
+            font-size: 1.3rem; cursor: pointer;
+            color: var(--muted); transition: color .2s;
+        }
+        .modal-close:hover { color: var(--red); }
+
+        .modal-content h2, .modal-content h3 {
+            -webkit-text-fill-color: var(--text);
+            background: none;
+            margin-bottom: 14px;
+        }
+        .modal-content img { width: 100%; border-radius: 8px; margin-bottom: 12px; }
+        .modal-content .price-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.4rem; color: var(--gold); margin: 8px 0;
+        }
+
+        /*  FORMS  */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%; padding: 10px 13px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .88rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus { border-color: var(--accent); }
+
+        /*  BUTTONS  */
+        .btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 18px;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-family: 'Syne', sans-serif;
+            font-size: .85rem; font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            transition: opacity .2s, transform .15s;
+            letter-spacing: .4px;
+        }
+        .btn:hover { opacity: .88; transform: translateY(-1px); }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent2);
+        }
+        .btn-outline:hover { background: rgba(124,58,237,.15); }
+        .modal-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+        /*  CHAT MODAL  */
+        #chat-modal .modal-content {
+            height: 72vh;
+            display: flex; flex-direction: column;
+            max-width: 560px;
+        }
+        #chat-modal h3 { font-size: 1rem; margin-bottom: 10px; -webkit-text-fill-color: var(--accent2); }
+
+        #chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+
+        .msg-bubble {
+            max-width: 78%;
+            padding: 9px 13px;
+            border-radius: 14px;
+            font-size: .85rem;
+            line-height: 1.5;
+        }
+        .msg-bubble.user {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .msg-bubble.admin {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .msg-bubble.admin .sender-label {
+            font-size: .7rem; color: var(--gold);
+            font-weight: 700; margin-bottom: 3px;
+            font-family: 'Space Mono', monospace;
+        }
+        .msg-bubble.cheat-success {
+            background: linear-gradient(135deg, #065f46, #064e3b);
+            border: 1px solid var(--green);
+            color: #6ee7b7;
+        }
+        .msg-bubble.cheat-success .sender-label { color: var(--green); }
+
+        #chat-form {
+            display: flex; gap: 8px;
+        }
+        #chat-input {
+            flex-grow: 1;
+            padding: 10px 13px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            font-size: .82rem;
+            outline: none;
+            transition: border-color .2s;
+        }
+        #chat-input:focus { border-color: var(--accent); }
+        #chat-input::placeholder { color: var(--muted); }
+
+        /* Cheat hint bar */
+        .cheat-hint {
+            background: var(--bg);
+            border: 1px dashed var(--accent);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: .75rem;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+        }
+        .cheat-hint strong { color: var(--accent2); }
+        .cheat-tag {
+            display: inline-block;
+            background: rgba(124,58,237,.18);
+            color: var(--accent2);
+            border: 1px solid rgba(124,58,237,.35);
+            border-radius: 5px;
+            padding: 1px 7px;
+            margin: 2px;
+            font-size: .72rem;
+            cursor: pointer;
+            transition: background .2s;
+        }
+        .cheat-tag:hover { background: rgba(124,58,237,.35); }
+
+        /*  LIST PAGES (cart, wishlist, orders)  */
+        .list-item {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px;
+        }
+        .list-item .item-name { font-weight: 600; }
+        .list-item .item-price { font-family: 'Space Mono', monospace; color: var(--gold); font-size: .88rem; }
+        .list-item .btn-sm {
+            padding: 5px 12px; font-size: .75rem; border-radius: 6px;
+            background: rgba(239,68,68,.15); color: var(--red); border: 1px solid var(--red);
+        }
+        .list-item .btn-sm:hover { background: var(--red); color: #fff; transform: none; }
+
+        .order-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+        .order-card h4 { font-family: 'Space Mono', monospace; font-size: .85rem; color: var(--accent2); margin-bottom: 6px; }
+        .order-status {
+            display: inline-block;
+            padding: 3px 10px; border-radius: 20px; font-size: .75rem; font-weight: 700;
+        }
+        .status-pending { background: rgba(245,158,11,.15); color: var(--gold); border: 1px solid var(--gold); }
+        .status-delivered { background: rgba(16,185,129,.15); color: var(--green); border: 1px solid var(--green); }
+
+        /*  ABOUT  */
+        .about-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 22px 24px;
+            line-height: 1.9;
+            color: var(--muted);
+            font-size: .95rem;
+        }
+        .about-card strong { color: var(--accent2); }
+
+        /*  CONTACT  */
+        .contact-links { display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+        .contact-link-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700; font-size: .85rem;
+            display: flex; align-items: center; gap: 8px;
+            text-decoration: none; color: #fff;
+            background: var(--bg2); border: 1px solid var(--border);
+            transition: border-color .2s, background .2s;
+        }
+        .contact-link-btn:hover { border-color: var(--accent); background: rgba(124,58,237,.12); }
+        .whatsapp-btn { border-color: #25D366; }
+        .whatsapp-btn:hover { background: rgba(37,211,102,.1); border-color: #25D366; }
+
+        /*  PROFILE  */
+        .profile-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .profile-avatar {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: #fff; flex-shrink: 0;
+        }
+
+        /*  EMPTY STATES  */
+        .empty-state {
+            text-align: center; padding: 50px 20px; color: var(--muted);
+        }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 12px; opacity: .4; display: block; }
+        .empty-state p { font-size: .9rem; }
+
+        /*  CHECKOUT  */
+        #checkout-btn {
+            margin-top: 14px;
+            background: linear-gradient(135deg, var(--green), #059669);
+        }
+
+        /*  TOAST  */
+        #toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: var(--bg2); border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            color: var(--text);
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: .85rem; font-weight: 600;
+            z-index: 9999;
+            transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s;
+            opacity: 0;
+            white-space: nowrap;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /*  RESPONSIVE  */
+        @media(max-width: 768px) {
+            .header-content { flex-direction: column; gap: 10px; }
+            nav ul { justify-content: center; }
+            #product-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media(max-width: 480px) {
+            #product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <a href="#home" class="logo"><i class="fas fa-bolt"></i> MBTZ <span>GRAPHICS</span></a>
+        <nav>
+            <ul id="nav-links"></ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- HOME -->
+    <div id="home" class="page">
+        <h2>Our Courses</h2>
+        <div class="controls">
+            <input type="text" id="search-bar" class="search-bar" placeholder=" Search courses...">
+            <select id="sort-dropdown" class="sort-dropdown">
+                <option value="default">Sort by</option>
+                <option value="price-asc">Price: Low  High</option>
+                <option value="price-desc">Price: High  Low</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="name-desc">Name: Z–A</option>
+            </select>
+        </div>
+        <div id="product-grid"></div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div id="wishlist" class="page">
+        <h2> My Wishlist</h2>
+        <div id="wishlist-items"></div>
+    </div>
+
+    <!-- CART -->
+    <div id="cart" class="page">
+        <h2> My Cart</h2>
+        <div id="cart-items"></div>
+        <button id="checkout-btn" class="btn"><i class="fas fa-credit-card"></i> Checkout</button>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="orders" class="page">
+        <h2> My Orders</h2>
+        <div id="order-list"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profile" class="page">
+        <h2> My Profile</h2>
+        <div id="profile-details"></div>
+    </div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+    <h2>About Us</h2>
+    <div class="about-card">
+
+        <p><strong>Assalam o Alaikum!</strong><br>
+        Kya aap ghar baithe earning start karna chahte ho?<br>
+        Ab seekho most demanding skills aur apni income grow karo <br><br>
+
+         Graphic Designing<br>
+         Video Editing<br>
+         Social Media Management<br>
+         Social Media Marketing (Meta Ads)<br><br>
+
+         Sirf 2 hafton ka complete course<br>
+         2 din FREE training bilkul FREE!<br>
+         Live Classes + Recordings Available<br>
+         100% Practical Training (Real Projects ke sath)<br><br>
+
+        <br><br>
+
+        <strong> PRO THUMBNAIL DESIGN SERVICE</strong><br>
+        Apni videos ko viral banana chahte ho?<br>
+        Hum banate hain eye-catching, clickable thumbnails (MrBeast style)<br><br>
+
+         Custom Design<br>
+         High Quality & Attractive Look<br>
+         Unlimited Revisions (till satisfaction)<br><br>
+
+        <br><br>
+
+        <strong> PROFESSIONAL WEBSITE FOR YOUR BUSINESS</strong><br>
+        Apna business online le kar aao!<br><br>
+
+         Modern & Responsive Design<br>
+         Fast Loading Website<br>
+         User-Friendly Interface<br>
+         Complete Setup<br><br>
+
+        <br><br>
+
+        <strong> APPLICATION PRO VERSION AVAILABLE</strong><br>
+        Apni app ko upgrade karo pro level par!<br><br>
+
+         Advanced Features<br>
+         Smooth Performance<br>
+         Premium Look & Feel<br><br>
+
+        <br><br>
+
+        <strong> ORDER / CONTACT NOW</strong><br>
+        Agar aap ko in mein se koi bhi service chahiye ho,<br>
+        to abhi hum se rabta karein!<br><br>
+
+        <strong> Limited Slots Available – Jaldi karein!</strong>
+        </p>
+
+    </div>
+</div>
+
+<!-- CHANNEL -->
+<div id="channel" class="page">
+    <h2> Our Channels</h2>
+
+    <div class="contact-links">
+
+        <a href="https://www.facebook.com/share/18DiYnDpmY/" target="_blank" class="contact-link-btn">
+            <i class="fab fa-facebook"></i> Facebook Page
+        </a>
+
+        <a href="https://youtube.com/@mbtzgraphics?si=pKM9y-L6lauTrPmI" target="_blank" class="contact-link-btn">
+            <i class="fab fa-youtube"></i> YouTube Channel
+        </a>
+
+        <a href="https://www.tiktok.com/@mbtz.graphics?_r=1&_t=ZP-960FOwLppgk" target="_blank" class="contact-link-btn">
+            <i class="fab fa-tiktok"></i> TikTok Account
+        </a>
+
+        <a href="https://pin.it/3yx2Ap80t" target="_blank" class="contact-link-btn">
+            <i class="fab fa-pinterest"></i> Pinterest
+        </a>
+
+        <a href="https://www.instagram.com/mbtzgraphics?igsh=MW9nOXI0ZTg3bnExcg==" target="_blank" class="contact-link-btn">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+
+    </div>
+
+    <div class="about-card">
+        <p>
+            Follow karein humare social channels par latest updates, designs aur tutorials ke liye <br><br>
+            Har platform par hum daily content share karte hain jo aapke skills aur business growth me madad karega.
+        </p>
+    </div>
+</div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="page">
+        <h2>Contact Us</h2>
+        <div class="contact-links">
+            <a href="mailto:qaswarmagsi2@gmail.com" class="contact-link-btn"><i class="fas fa-envelope"></i> qaswarmagsi2@gmail.com</a>
+            <a href="https://wa.me/923267759873" target="_blank" class="contact-link-btn whatsapp-btn"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+        </div>
+        <h3 style="margin-bottom:16px; font-size:1.1rem;">Send a Message</h3>
+        <div style="max-width:480px;">
+            <div class="form-group"><label>Name</label><input type="text" id="contact-name" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="contact-email" required></div>
+            <div class="form-group"><label>Message</label><textarea id="contact-message" rows="4" required></textarea></div>
+            <button id="contact-submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </div>
+    </div>
+</main>
+
+<!-- MODALS -->
+<div id="product-modal" class="modal"><div class="modal-content"></div></div>
+<div id="auth-modal" class="modal"><div class="modal-content"></div></div>
+<div id="checkout-modal" class="modal"><div class="modal-content"></div></div>
+<div id="chat-modal" class="modal"><div class="modal-content"></div></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { getDatabase, ref, set, get, onValue, push, child } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAA2pEBBHj8k3AewFaWSwdRosKL2cFSTXk",
+  authDomain: "mbtz-b03ab.firebaseapp.com",
+  databaseURL: "https://mbtz-b03ab-default-rtdb.firebaseio.com",
+  projectId: "mbtz-b03ab",
+  storageBucket: "mbtz-b03ab.firebasestorage.app",
+  messagingSenderId: "112365735339",
+  appId: "1:112365735339:web:df8a6a44c83929708a56ee",
+  measurementId: "G-Y6G2G8GCEC"
+};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let allProducts = [];
+    let currentUser = null;
+    let currentChatId = null;
+
+    //  TOAST 
+    function showToast(msg, color = 'var(--accent)') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.borderLeftColor = color;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    //  ROUTING 
+    const pages = document.querySelectorAll('.page');
+    function handleRoute() {
+        const hash = window.location.hash || '#home';
+        pages.forEach(p => p.classList.toggle('active', p.id === hash.substring(1)));
+        document.querySelectorAll('nav a').forEach(a => {
+            a.classList.toggle('active-link', a.getAttribute('href') === hash);
+        });
+    }
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('load', handleRoute);
+
+    //  AUTH 
+    onAuthStateChanged(auth, user => {
+        currentUser = user;
+        updateNav();
+        if (user) {
+            mergeLocalDataToFirebase();
+            loadWishlist(); loadCart(); loadOrders(); loadProfile();
+        } else {
+            loadWishlist(); loadCart();
+        }
+    });
+
+    //  NAV 
+    function updateNav() {
+        const wl = getLocalData('wishlist').length;
+        const cl = getLocalData('cart').length;
+        let links = `
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#channel">Channel</a></li>
+            <li><a href="#wishlist" class="nav-icon"> <span class="badge" id="wishlist-badge">${wl}</span></a></li>
+            <li><a href="#cart" class="nav-icon"> <span class="badge" id="cart-badge">${cl}</span></a></li>
+        `;
+        if (currentUser) {
+            links += `
+                <li><a href="#orders">Orders</a></li>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#" id="logout-btn">Logout</a></li>`;
+        } else {
+            links += `<li><a href="#" id="login-btn">Login</a></li>`;
+        }
+        document.getElementById('nav-links').innerHTML = links;
+        handleRoute();
+    }
+
+    //  PRODUCTS 
+    async function fetchProducts() {
+        const snap = await get(ref(db, 'products'));
+        if (snap.exists()) {
+            allProducts = Object.entries(snap.val()).map(([id, d]) => ({ id, ...d }));
+            renderProducts(allProducts);
+        }
+    }
+
+    function renderProducts(products) {
+        const grid = document.getElementById('product-grid');
+        if (!products.length) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-box-open"></i><p>No courses found.</p></div>`;
+            return;
+        }
+        grid.innerHTML = products.map(p => `
+            <div class="product-card" data-id="${p.id}">
+                <img src="${p.imageUrl}" alt="${p.name}" onerror="this.src='https://placehold.co/400x200/1a1a24/7c3aed?text=Course'">
+                <div class="product-info">
+                    <h3>${p.name}</h3>
+                    <div class="price">$${p.price}</div>
+                </div>
+            </div>`).join('');
+    }
+
+    //  WISHLIST / CART 
+    function getLocalData(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+    async function setData(key, data) {
+        if (currentUser) await set(ref(db, `users/${currentUser.uid}/${key}`), data);
+        else localStorage.setItem(key, JSON.stringify(data));
+        updateBadge(key);
+    }
+    async function getData(key) {
+        if (currentUser) { const s = await get(ref(db, `users/${currentUser.uid}/${key}`)); return s.val() || []; }
+        return getLocalData(key);
+    }
+    async function addTo(key, item) {
+        let data = await getData(key);
+        if (!data.find(d => d.id === item.id)) { data.push(item); await setData(key, data); }
+    }
+    async function removeFrom(key, itemId) {
+        let data = await getData(key);
+        data = data.filter(d => d.id !== itemId);
+        await setData(key, data);
+        if (key === 'wishlist') loadWishlist();
+        if (key === 'cart') loadCart();
+    }
+    function updateBadge(key) {
+        const b = document.getElementById(`${key}-badge`);
+        if (b) getData(key).then(d => b.textContent = d.length);
+    }
+    async function loadWishlist() {
+        const items = await getData('wishlist');
+        const el = document.getElementById('wishlist-items');
+        el.innerHTML = items.length ? items.map(item => `
+            <div class="list-item">
+                <span class="item-name">${item.name}</span>
+                <button class="btn btn-sm" onclick="window.app.removeFrom('wishlist','${item.id}')">Remove</button>
+            </div>`).join('') : `<div class="empty-state"><i class="fas fa-heart-crack"></i><p>Your wishlist is empty.</p></div>`;
+        updateBadge('wishlist');
+    }
+    async function loadCart() {
+        const items = await getData('cart');
+        const el = document.getElementById('cart-items');
+        el.innerHTML = items.length ? items.map(item => `
+            <div class="list-item">
+                <span class="item-name">${item.name}</span>
+                <span class="item-price">$${item.price}</span>
+                <button class="btn btn-sm" onclick="window.app.removeFrom('cart','${item.id}')">Remove</button>
+            </div>`).join('') : `<div class="empty-state"><i class="fas fa-cart-shopping"></i><p>Your cart is empty.</p></div>`;
+        updateBadge('cart');
+    }
+    async function mergeLocalDataToFirebase() {
+        const lw = getLocalData('wishlist'), lc = getLocalData('cart');
+        if (lw.length) { const fw = await getData('wishlist'); await setData('wishlist', [...fw, ...lw.filter(i => !fw.find(j => j.id === i.id))]); localStorage.removeItem('wishlist'); }
+        if (lc.length) { const fc = await getData('cart'); await setData('cart', [...fc, ...lc.filter(i => !fc.find(j => j.id === i.id))]); localStorage.removeItem('cart'); }
+        loadWishlist(); loadCart();
+    }
+    async function loadOrders() {
+        if (!currentUser) return;
+        onValue(ref(db, 'orders'), snap => {
+            const orders = [];
+            snap.forEach(c => { const o = { id: c.key, ...c.val() }; if (o.userId === currentUser.uid) orders.push(o); });
+            document.getElementById('order-list').innerHTML = orders.length ?
+                orders.map(o => `
+                    <div class="order-card">
+                        <h4>Order #${o.id.slice(-6).toUpperCase()}</h4>
+                        <p style="color:var(--muted);font-size:.82rem;margin-bottom:6px;">${new Date(o.date).toLocaleDateString()}</p>
+                        <span class="order-status ${o.status === 'Delivered' ? 'status-delivered' : 'status-pending'}">${o.status}</span>
+                        <p style="margin-top:8px;font-family:'Space Mono',monospace;color:var(--gold);">Total: $${o.totalPrice}</p>
+                    </div>`).join('') :
+                `<div class="empty-state"><i class="fas fa-box-open"></i><p>No orders yet.</p></div>`;
+        });
+    }
+    async function loadProfile() {
+        if (!currentUser) return;
+        document.getElementById('profile-details').innerHTML = `
+            <div class="profile-card">
+                <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                <div>
+                    <div style="font-weight:700;font-size:1.05rem;">${currentUser.displayName || 'MBTZ USER'}</div>
+                    <div style="color:var(--muted);font-size:.85rem;margin-top:4px;">${currentUser.email}</div>
+                    <div style="margin-top:8px;"><span class="order-status status-pending">Active Member</span></div>
+                </div>
+            </div>`;
+    }
+
+    //  MODALS 
+    const modals = document.querySelectorAll('.modal');
+    function showModal(id, content = '') {
+        const m = document.getElementById(id);
+        if (content) m.querySelector('.modal-content').innerHTML = content;
+        m.classList.add('active');
+    }
+    function hideModals() { modals.forEach(m => m.classList.remove('active')); }
+    modals.forEach(m => m.addEventListener('click', e => {
+        if (e.target === m || e.target.classList.contains('modal-close')) hideModals();
+    }));
+
+    function showProductModal(pid) {
+        const p = allProducts.find(x => x.id === pid);
+        if (!p) return;
+        showModal('product-modal', `
+            <span class="modal-close">&times;</span>
+            <img src="${p.imageUrl}" alt="${p.name}" onerror="this.src='https://placehold.co/500x240/1a1a24/7c3aed?text=Course'">
+            <h3 style="-webkit-text-fill-color:var(--text);margin-bottom:6px;">${p.name}</h3>
+            <p style="color:var(--muted);font-size:.88rem;margin-bottom:10px;">${p.description || ''}</p>
+            <div class="price-tag">$${p.price}</div>
+            <div class="modal-btns">
+                <button id="add-to-cart" data-id="${p.id}" class="btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                <button id="add-to-wishlist" data-id="${p.id}" class="btn btn-outline"><i class="fas fa-heart"></i> Wishlist</button>
+                <button id="chat-with-admin-btn" data-id="${p.id}" data-name="${p.name}" class="btn btn-outline"><i class="fas fa-comments"></i> Chat Admin</button>
+            </div>`);
+    }
+
+    function showAuthModal() {
+        showModal('auth-modal', `
+            <span class="modal-close">&times;</span>
+            <h3 style="-webkit-text-fill-color:var(--text);margin-bottom:16px;">Login / Register</h3>
+            <div class="form-group"><label>Email</label><input type="email" id="auth-email" placeholder="you@email.com"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="auth-password" placeholder="••••••••"></div>
+            <button id="auth-submit" class="btn" style="width:100%;justify-content:center;"><i class="fas fa-sign-in-alt"></i> Continue</button>`);
+    }
+
+    async function showCheckoutModal() {
+        const items = await getData('cart');
+        if (!items.length) { showToast(' Cart is empty!', 'var(--red)'); return; }
+        const total = items.reduce((s, i) => s + i.price, 0);
+        showModal('checkout-modal', `
+            <span class="modal-close">&times;</span>
+            <h3 style="-webkit-text-fill-color:var(--text);margin-bottom:14px;">Checkout</h3>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:14px;">
+                ${items.map(i => `<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0;"><span>${i.name}</span><span style="color:var(--gold);font-family:'Space Mono',monospace">$${i.price}</span></div>`).join('')}
+                <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700;font-family:'Space Mono',monospace;">
+                    <span>Total</span><span style="color:var(--gold);">$${total}</span>
+                </div>
+            </div>
+            <div class="form-group"><label>Full Name</label><input type="text" id="checkout-name" required></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="checkout-phone" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="checkout-email" value="${currentUser?.email || ''}"></div>
+            <div class="form-group"><label>course</label><input type="text" id="checkout-address" required></div>
+            <div class="form-group"><label>Contact.</label><input type="text" id="checkout-house" required></div>
+            <div class="form-group"><label>Country</label><input type="text" id="checkout-country" required></div>
+            <button id="checkout-submit" class="btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,var(--green),#059669);">
+                <i class="fas fa-check-circle"></i> Place Order
+            </button>`);
+    }
+
+    //  CHEAT CODE SYSTEM 
+    const CHEAT_CODES = {
+        '/free': {
+            label: ' /free',
+            response: ' WOW! hm ap ko 2 din ka free classes da ga jiss ma ap ko bhotkuch sikhna ko milla ga. Congratulations! ',
+            type: 'cheat-success'
+        },
+        '/discount50': {
+            label: ' /discount50',
+            response: ' hello sir! hm spacial offer data ha, discount offer spacial days ma digati ha, jassa hi hm offer lagaya ga ap ko message kr diya jay ga, ager AP bhi hm sa discount Lana chata hu tu hmara social media account ko follow kara',
+            type: 'cheat-success'
+        },
+        '/Deatil': {
+            label: ' /deatil',
+response: ' We provide professional services for your channel including thumbnails, banners, logos, and profile designs.\nWe can also upgrade any app to a PRO version and build a fully functional business website to grow your brand.\nIf you need any of these services, feel free to contact us anytime.\n\n---\n\n Hum aap ke channel ke liye thumbnail, banner, logo aur DP design karte hain.\nHum kisi bhi app ka PRO version bhi bana dete hain aur aap ke business ko grow karne ke liye fully working website bhi create karte hain.\nAgar aap ko in mein se koi bhi service chahiye ho to hum se rabta karein.',
+            type: 'cheat-success'
+        },
+        '/hello': {
+            label: ' /hello',
+            response: ' Assalam-o-Alaikum! MBTZ GRAPHICS ma wellcom. Koi bhi sawal poocho — courses, pricing, schedule, kuch bhi! Hum yahan hain aapki madad ke liye ',
+            type: 'admin'
+        },
+        '/price': {
+            label: ' /price',
+            response: ' Hamare courses ki pricing: Basic Package $10 | Standard $15 | Premium $22. Sab courses mein 2 din free trial aur live classes shamil hain. Koi discount chahiye? /discount50 try karo ',
+            type: 'admin'
+        }
+    };
+
+    function showChatModal(productId, productName) {
+        if (!currentUser) { showToast(' Please login first!', 'var(--red)'); showAuthModal(); return; }
+        currentChatId = `${currentUser.uid}_${productId}`;
+
+        const cheatButtons = Object.entries(CHEAT_CODES)
+            .map(([code, data]) => `<span class="cheat-tag" data-code="${code}">${data.label}</span>`)
+            .join('');
+
+        showModal('chat-modal', `
+            <span class="modal-close">&times;</span>
+            <h3><i class="fas fa-headset" style="margin-right:6px;"></i> Chat about: ${productName}</h3>
+            <div class="cheat-hint">
+                <strong> Secret Cheat Codes:</strong><br>
+                ${cheatButtons}
+            </div>
+            <div id="chat-messages"></div>
+            <div id="chat-form" style="display:flex;gap:8px;">
+                <input type="text" id="chat-input" placeholder="Type a message or cheat code...">
+                <button id="chat-send" class="btn" style="padding:10px 16px;"><i class="fas fa-paper-plane"></i></button>
+            </div>`);
+
+        // Cheat tag click
+        document.querySelectorAll('.cheat-tag').forEach(tag => {
+            tag.addEventListener('click', () => {
+                const inp = document.getElementById('chat-input');
+                if (inp) inp.value = tag.dataset.code;
+            });
+        });
+
+        listenToChatMessages();
+    }
+
+    function listenToChatMessages() {
+        const msgRef = ref(db, `chats/${currentChatId}/messages`);
+        onValue(msgRef, snap => {
+            const div = document.getElementById('chat-messages');
+            if (!div) return;
+            div.innerHTML = '';
+            if (snap.exists()) {
+                snap.forEach(child => {
+                    const msg = child.val();
+                    const bubble = document.createElement('div');
+                    bubble.className = `msg-bubble ${msg.sender === 'user' ? 'user' : (msg.cheatSuccess ? 'cheat-success' : 'admin')}`;
+                    if (msg.sender !== 'user') {
+                        bubble.innerHTML = `<div class="sender-label">${msg.cheatSuccess ? ' SYSTEM' : ' ADMIN'}</div>${msg.text}`;
+                    } else {
+                        bubble.textContent = msg.text;
+                    }
+                    div.appendChild(bubble);
+                });
+            }
+            div.scrollTop = div.scrollHeight;
+        });
+    }
+
+    async function sendChatMessage() {
+        const input = document.getElementById('chat-input');
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+
+        const msgRef = ref(db, `chats/${currentChatId}/messages`);
+        const metaRef = ref(db, `chats/${currentChatId}`);
+        await set(child(metaRef, 'userId'), currentUser.uid);
+        await set(child(metaRef, 'productId'), currentChatId.split('_')[1]);
+
+        // User message
+        await push(msgRef, { sender: 'user', text, timestamp: new Date().toISOString() });
+        input.value = '';
+
+        // Check cheat codes (case insensitive)
+        const lowerText = text.toLowerCase().trim();
+        const cheatEntry = Object.entries(CHEAT_CODES).find(([code]) => code === lowerText);
+
+        if (cheatEntry) {
+            const [, cheatData] = cheatEntry;
+            setTimeout(async () => {
+                await push(msgRef, {
+                    sender: 'admin',
+                    text: cheatData.response,
+                    timestamp: new Date().toISOString(),
+                    cheatSuccess: cheatData.type === 'cheat-success'
+                });
+            }, 900);
+        } else {
+            // Regular admin auto-reply
+            const autoReplies = [
+                'Shukria aapke message ke liye. ',
+                'Bilkul, main dekh raha hoon. Thoda wait karein.',
+                'Aapka sawal receive ho gaya hai. Admin jald jawab dega!',
+                'Message mil gaya! Koi aur cheez chahiye?',
+                'Haan zaroor! Thodi der mein poori detail deta hoon.'
+            ];
+            setTimeout(async () => {
+                const reply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
+                await push(msgRef, {
+                    sender: 'admin',
+                    text: reply,
+                    timestamp: new Date().toISOString()
+                });
+            }, 1200);
+        }
+    }
+
+    //  EVENT LISTENERS 
+    document.addEventListener('click', async e => {
+        if (e.target.id === 'login-btn' || e.target.closest('#login-btn')) showAuthModal();
+        if (e.target.id === 'logout-btn' || e.target.closest('#logout-btn')) { await signOut(auth); showToast(' Logged out!'); }
+        if (e.target.id === 'checkout-btn') showCheckoutModal();
+        if (e.target.id === 'auth-submit') {
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            try { await signInWithEmailAndPassword(auth, email, password); showToast(' Logged in!', 'var(--green)'); }
+            catch (err) {
+                if (err.code === 'auth/user-not-found') {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    showToast(' Account created!', 'var(--green)');
+                } else showToast(' ' + err.message, 'var(--red)');
+            }
+            hideModals();
+        }
+        if (e.target.id === 'checkout-submit') {
+            const items = await getData('cart');
+            const order = {
+                userId: currentUser.uid, userEmail: currentUser.email, products: items,
+                totalPrice: items.reduce((s, i) => s + i.price, 0),
+                details: {
+                    name: document.getElementById('checkout-name').value,
+                    phone: document.getElementById('checkout-phone').value,
+                    email: document.getElementById('checkout-email').value,
+                    address: document.getElementById('checkout-address').value,
+                    house: document.getElementById('checkout-house').value,
+                    country: document.getElementById('checkout-country').value,
+                },
+                date: new Date().toISOString(), status: 'Pending'
+            };
+            await set(push(ref(db, 'orders')), order);
+            await setData('cart', []);
+            hideModals(); showToast(' Order placed!', 'var(--green)');
+            window.location.hash = '#orders';
+        }
+        if (e.target.id === 'contact-submit') {
+            const msg = {
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                message: document.getElementById('contact-message').value,
+                date: new Date().toISOString()
+            };
+            await set(push(ref(db, 'messages')), msg);
+            showToast(' Message sent!', 'var(--green)');
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-message').value = '';
+        }
+        if (e.target.id === 'chat-send') sendChatMessage();
+
+        const card = e.target.closest('.product-card');
+        if (card) showProductModal(card.dataset.id);
+
+        if (e.target.id === 'add-to-cart') {
+            const p = allProducts.find(x => x.id === e.target.dataset.id);
+            await addTo('cart', p); showToast(` ${p.name} added to cart!`);
+        }
+        if (e.target.id === 'add-to-wishlist') {
+            const p = allProducts.find(x => x.id === e.target.dataset.id);
+            await addTo('wishlist', p); showToast(` ${p.name} added to wishlist!`);
+        }
+        if (e.target.id === 'chat-with-admin-btn') {
+            showChatModal(e.target.dataset.id, e.target.dataset.name);
+        }
+    });
+
+    // Enter key in chat
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && document.activeElement?.id === 'chat-input') {
+            e.preventDefault();
+            sendChatMessage();
+        }
+    });
+
+    // Search & Sort
+    document.getElementById('search-bar').addEventListener('input', e => {
+        const q = e.target.value.toLowerCase();
+        renderProducts(allProducts.filter(p => p.name.toLowerCase().includes(q)));
+    });
+    document.getElementById('sort-dropdown').addEventListener('change', e => {
+        const sorted = [...allProducts].sort((a, b) => {
+            switch (e.target.value) {
+                case 'price-asc': return a.price - b.price;
+                case 'price-desc': return b.price - a.price;
+                case 'name-asc': return a.name.localeCompare(b.name);
+                case 'name-desc': return b.name.localeCompare(a.name);
+                default: return 0;
+            }
+        });
+        renderProducts(sorted);
+    });
+
+    window.app = { removeFrom };
+    fetchProducts();
+    updateNav();
+</script>
+</body>
+</html>
